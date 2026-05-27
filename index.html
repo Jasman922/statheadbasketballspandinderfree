@@ -16,7 +16,7 @@ async function run() {
   const stat = document.getElementById("stat").value;
 
   const res = await fetch(
-    `https://YOUR_WORKER_URL/?player=${player}&span=${span}&stat=${stat}`
+    `https://wild-dew-efb9.jburnsmetro192.workers.dev/?player=${player}&span=${span}&stat=${stat}`
   );
 
   const data = await res.json();
