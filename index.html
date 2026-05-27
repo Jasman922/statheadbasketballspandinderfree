@@ -1,0 +1,26 @@
+<input id="player" placeholder="Player name">
+<input id="span" value="35">
+<select id="stat">
+  <option value="fta">FTA</option>
+  <option value="pts">PTS</option>
+</select>
+
+<button onclick="run()">Run</button>
+
+<pre id="out"></pre>
+
+<script>
+async function run() {
+  const player = document.getElementById("player").value;
+  const span = document.getElementById("span").value;
+  const stat = document.getElementById("stat").value;
+
+  const res = await fetch(
+    `https://YOUR_WORKER_URL/?player=${player}&span=${span}&stat=${stat}`
+  );
+
+  const data = await res.json();
+  document.getElementById("out").textContent =
+    JSON.stringify(data, null, 2);
+}
+</script>
